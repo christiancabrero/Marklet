@@ -1,9 +1,7 @@
-<p align="center">
-  <a href="https://github.com/christiancabrero/Marklet">
-    <img src="favicon/favicon.svg" alt="Marklet Logo" width="64" height="64" style="vertical-align: middle;">
-    <span style="font-size: 32px; font-weight: 800; vertical-align: middle; margin-left: 10px; color: #6366f1;">Marklet</span>
-  </a>
-</p>
+<h1 align="center" style="display: flex; align-items: center; justify-content: center; gap: 12px;">
+  <img src="favicon/favicon.svg" alt="Marklet Logo" width="48" height="48" style="vertical-align: middle;">
+  <span style="color: #ffffff;">Marklet</span>
+</h1>
 
 <p align="center">
   <strong>Fast, self-hosted, privacy-first visual bookmark manager and custom browser startpage.</strong><br>
@@ -23,7 +21,6 @@
   <img src="https://img.shields.io/badge/Database-SQLite3-003B57?logo=sqlite&logoColor=white" alt="SQLite3">
   <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License MIT">
   <img src="https://img.shields.io/badge/Dependencies-Zero-success" alt="Zero Dependencies">
-  <img src="https://img.shields.io/badge/Self--Hosted-Ready-orange" alt="Self-Hosted">
 </p>
 
 ---
