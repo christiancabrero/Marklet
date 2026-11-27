@@ -1,7 +1,8 @@
-# Marklet
-
 <p align="center">
-  <img src="favicon/favicon.svg" alt="Marklet Logo" width="80" height="80">
+  <a href="https://github.com/christiancabrero/Marklet">
+    <img src="favicon/favicon.svg" alt="Marklet Logo" width="64" height="64" style="vertical-align: middle;">
+    <span style="font-size: 32px; font-weight: 800; vertical-align: middle; margin-left: 10px; color: #6366f1;">Marklet</span>
+  </a>
 </p>
 
 <p align="center">
@@ -10,11 +11,11 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> •
-  <a href="README.es.md">Español</a> •
-  <a href="README.fr.md">Français</a> •
-  <a href="README.ja.md">日本語</a> •
-  <a href="README.zh.md">中文</a>
+  <a href="README.md">🇬🇧 English</a> •
+  <a href="README.es.md">🇪🇸 Español</a> •
+  <a href="README.fr.md">🇫🇷 Français</a> •
+  <a href="README.ja.md">🇯🇵 日本語</a> •
+  <a href="README.zh.md">🇨🇳 中文</a>
 </p>
 
 <p align="center">
@@ -22,7 +23,7 @@
   <img src="https://img.shields.io/badge/Database-SQLite3-003B57?logo=sqlite&logoColor=white" alt="SQLite3">
   <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License MIT">
   <img src="https://img.shields.io/badge/Dependencies-Zero-success" alt="Zero Dependencies">
-  <img src="https://img.shields.io/badge/Self--Hosted-Yes-orange" alt="Self-Hosted">
+  <img src="https://img.shields.io/badge/Self--Hosted-Ready-orange" alt="Self-Hosted">
 </p>
 
 ---
@@ -31,14 +32,14 @@
 
 Marklet is an open-source, self-hosted visual dashboard for organizing your links and favorite web destinations into cards. It serves as an ultra-fast browser startpage (homepage) and bookmark manager designed to replace proprietary and cloud-dependent services like **Papaly**, **Raindrop.io**, **Startpage / StartHQ**, **Toby**, and browser built-in bookmark bars.
 
-With Marklet, all your links, folders, layouts, avatars, and cached favicons reside 100% on your own server or Raspberry Pi inside a single self-contained SQLite file and local folders.
+With Marklet, all your links, folders, layouts, avatars, and cached favicons reside 100% on your own server, VPS, NAS, or Raspberry Pi inside a single self-contained SQLite file and local folders.
 
 ---
 
 ## Key Features
 
 - **Self-Hosted & Single-Copy Portability**: Copy-paste deployment. No Docker required, no npm build steps, no external database servers.
-- **Custom Browser Homepage**: Designed specifically to be set as your browser's new tab page or startpage (`http://localhost:PORT` or your private home server domain).
+- **Custom Browser Homepage**: Designed specifically to be set as your browser's new tab page or startpage (`http://localhost:PORT`, `http://YOUR_SERVER_IP:PORT`, or your custom domain name `https://bookmarks.yourdomain.com`).
 - **Responsive Adaptive Breakpoints**: Real-time layout calculation supporting 6 device profiles:
   - Mobile (< 420px)
   - Foldable (< 640px)
@@ -127,26 +128,56 @@ Marklet does **not** rely on third-party libraries or Composer packages to fetch
 
 ---
 
+## Understanding `config.php`
+
+The [`config.php`](config.php) file serves as the system bootstrap and environment check:
+- **Automatic directory initialization**: It defines and creates the `data/` and `favicons/` directories with `0775` permissions if they don't exist.
+- **Dependency validation**: It automatically checks for the required PHP extensions (`pdo_sqlite` and `gd`) and returns an informative message if any are missing.
+- **Session security**: Configures session cookie flags (`HttpOnly`, `SameSite=Lax`).
+- **No manual editing required**: You generally **do not need to modify `config.php`** for normal operation or server migration, as all paths are dynamically resolved relative to `__DIR__`.
+
+---
+
+## User Profile & Changing Passwords
+
+### Can you change your password and user details after installation?
+**Yes, anytime.** Marklet includes a built-in user management panel directly in the interface.
+
+### How to change your password and details:
+1. Click on your **User avatar / name badge** in the upper-right corner of the navigation bar (or open the menu and choose **"My profile"** on mobile/tablet).
+2. The profile modal opens, allowing you to:
+   - Change your **Display Name / Username**.
+   - Change your **Email address**.
+   - Set a custom **Avatar URL** (or click the restore button to use Gravatar).
+   - Change your **Password**: Under *"Change password (optional)"*, enter your current password, type your new password (minimum 4 characters), and re-type it to confirm.
+3. Click **"Save changes"**. The changes apply immediately and stay securely hashed in your local SQLite database.
+
+---
+
 ## Quick Start & Installation
 
 No database creation or complex wizard needed:
 
 1. **Download the latest release ZIP** or clone this repository:
-   - **Download ZIP:** Download [`marklet-v1.0.0.zip`](https://github.com/christiancabrero/Marklet/releases/latest) from the [Releases page](https://github.com/christiancabrero/Marklet/releases) and extract it into your web server directory (e.g. Apache, Nginx, or Caddy web root).
+   - **Download ZIP:** Download the last release from [Releases page](https://github.com/christiancabrero/Marklet/releases/latest) and extract it into your web server directory (e.g. Apache, Nginx, Caddy, or local directory).
    - **Or clone via Git:**
      ```bash
      git clone https://github.com/christiancabrero/Marklet.git
      cd Marklet
      ```
 
-2. Start the built-in PHP development server:
+2. Start your web server or use the built-in PHP development server:
    ```bash
    php -S 0.0.0.0:8000  # or your preferred port: 80, 8080, 443...
    ```
 
 3. Open your browser and navigate to:
    ```text
+   http://localhost:PORT
+   # or
    http://YOUR_SERVER_IP:PORT
+   # or
+   https://bookmarks.yourdomain.com
    ```
 
 4. Create your account:
@@ -159,7 +190,7 @@ No database creation or complex wizard needed:
 ## Browser Startpage Setup
 
 To use Marklet as your default browser startpage or new tab page:
-- In Chrome / Brave / Edge: Open Settings > On startup > Select "Open a specific page or set of pages" > Enter your Marklet URL (e.g. `http://localhost:PORT`).
+- In Chrome / Brave / Edge: Open Settings > On startup > Select "Open a specific page or set of pages" > Enter your Marklet URL (e.g. `http://localhost:PORT`, `http://YOUR_SERVER_IP:PORT`, or `https://bookmarks.yourdomain.com`).
 - For New Tab overriding: You can use lightweight extensions such as "New Tab Redirect" or "Custom New Tab URL" pointing to your Marklet instance.
 - In Firefox: Settings > Home > Homepage and new windows > Custom URLs.
 

@@ -1,28 +1,29 @@
-# Marklet
-
 <p align="center">
-  <img src="favicon/favicon.svg" alt="Marklet Logo" width="80" height="80">
+  <a href="https://github.com/christiancabrero/Marklet">
+    <img src="favicon/favicon.svg" alt="Marklet Logo" width="64" height="64" style="vertical-align: middle;">
+    <span style="font-size: 32px; font-weight: 800; vertical-align: middle; margin-left: 10px; color: #6366f1;">Marklet</span>
+  </a>
 </p>
 
 <p align="center">
   <strong>极速、自托管、注重隐私的可视化书签管理面板与浏览器起始页。</strong><br>
-  采用原生 PHP、SQLite 以及现代原生 JavaScript 和 CSS 开发。无需 Node.js 运行环境，无任何 Composer 外部依赖。
+  Built with vanilla PHP, SQLite, and vanilla modern JavaScript & CSS. No bloat, no Node.js runtime, zero composer dependencies.
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> •
-  <a href="README.es.md">Español</a> •
-  <a href="README.fr.md">Français</a> •
-  <a href="README.ja.md">日本語</a> •
-  <a href="README.zh.md">中文</a>
+  <a href="README.md">🇬🇧 English</a> •
+  <a href="README.es.md">🇪🇸 Español</a> •
+  <a href="README.fr.md">🇫🇷 Français</a> •
+  <a href="README.ja.md">🇯🇵 日本語</a> •
+  <a href="README.zh.md">🇨🇳 中文</a>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/PHP-8.0%2B-777bb4?logo=php&logoColor=white" alt="PHP 8.0+">
-  <img src="https://img.shields.io/badge/数据库-SQLite3-003B57?logo=sqlite&logoColor=white" alt="SQLite3">
-  <img src="https://img.shields.io/badge/开源协议-MIT-blue.svg" alt="MIT License">
-  <img src="https://img.shields.io/badge/外部依赖-零-success" alt="Zero Dependencies">
-  <img src="https://img.shields.io/badge/自托管-支持-orange" alt="Self-Hosted">
+  <img src="https://img.shields.io/badge/Database-SQLite3-003B57?logo=sqlite&logoColor=white" alt="SQLite3">
+  <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License MIT">
+  <img src="https://img.shields.io/badge/Dependencies-Zero-success" alt="Zero Dependencies">
+  <img src="https://img.shields.io/badge/Self--Hosted-Ready-orange" alt="Self-Hosted">
 </p>
 
 ---
@@ -127,12 +128,38 @@ Marklet 的图标获取机制内置在 `favicon.php` 中，**不依赖任何外�
 
 ---
 
+---
+
+## 关于 `config.php` 配置文件
+
+[`config.php`](config.php) 是系统引导与环境运行检查的核心：
+- **目录自动初始化**：若不存在，自动以 `0775` 权限创建 `data/` 与 `favicons/` 目录。
+- **运行环境依赖校验**：自动检测必须的 PHP 扩展（`pdo_sqlite` 与 `gd`），若缺失将友好提示。
+- **会话安全策略**：严格配置 Session Cookie（`HttpOnly`, `SameSite=Lax`）。
+- **完全无需手动修改**：所有系统路径均由 `__DIR__` 动态计算，无论是日常运行还是服务器迁移，**均无需手动修改 `config.php`**。
+
+---
+
+## 用户资料与密码修改
+
+### 安装后是否可以修改密码和个人信息？
+**支持，且随时可以修改。** Marklet 在界面内原生集成了完整的个人信息与安全设置。
+
+### 如何修改密码与个人信息：
+1. 点击导航栏右上角的 **用户头像 / 昵称**（移动端/平板端点击菜单选择 **“个人资料”**）。
+2. 在弹出的个人设置窗口中，您可以：
+   - 修改 **昵称 / 用户名**。
+   - 修改 **注册邮箱**。
+   - 设定自定义 **头像图片链接**（也可一键恢复 Gravatar）。
+   - 修改 **登录密码**：在“修改密码（可选）”区域中，输入当前密码，填入新密码（至少4个字符）并重复确认。
+3. 点击 **“保存更改”**，修改立即生效并安全加密存储于本地 SQLite 数据库中。
+
 ## 快速上手与运行
 
 无需复杂的数据库导入配置：
 
 1. **下载最新 Release 的 .ZIP 压缩包** 或克隆本仓库：
-   - **直接下载 .ZIP：** 从 [Releases 页面](https://github.com/christiancabrero/Marklet/releases) 下载最新发布的 [`marklet-v1.0.0.zip`](https://github.com/christiancabrero/Marklet/releases/latest)，解压至您的 Web 服务器目录（如 Apache、Nginx、Caddy 或虚拟主机根目录）。
+   - **直接下载 .ZIP：** 从 [Releases 页面](https://github.com/christiancabrero/Marklet/releases/latest) 下载最新发布的 Release，解压至您的 Web 服务器目录（如 Apache、Nginx、Caddy 或虚拟主机根目录）。
    - **或通过 Git 克隆：**
      ```bash
      git clone https://github.com/christiancabrero/Marklet.git

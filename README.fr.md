@@ -1,28 +1,29 @@
-# Marklet
-
 <p align="center">
-  <img src="favicon/favicon.svg" alt="Marklet Logo" width="80" height="80">
+  <a href="https://github.com/christiancabrero/Marklet">
+    <img src="favicon/favicon.svg" alt="Marklet Logo" width="64" height="64" style="vertical-align: middle;">
+    <span style="font-size: 32px; font-weight: 800; vertical-align: middle; margin-left: 10px; color: #6366f1;">Marklet</span>
+  </a>
 </p>
 
 <p align="center">
   <strong>Gestionnaire de favoris visuel et page d'accueil de navigateur rapide, auto-hébergé et respectueux de la vie privée.</strong><br>
-  Développé en PHP natif, SQLite et JavaScript / CSS moderne vanilla. Sans surcharge, sans environnement Node.js et sans dépendances Composer.
+  Built with vanilla PHP, SQLite, and vanilla modern JavaScript & CSS. No bloat, no Node.js runtime, zero composer dependencies.
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> •
-  <a href="README.es.md">Español</a> •
-  <a href="README.fr.md">Français</a> •
-  <a href="README.ja.md">日本語</a> •
-  <a href="README.zh.md">中文</a>
+  <a href="README.md">🇬🇧 English</a> •
+  <a href="README.es.md">🇪🇸 Español</a> •
+  <a href="README.fr.md">🇫🇷 Français</a> •
+  <a href="README.ja.md">🇯🇵 日本語</a> •
+  <a href="README.zh.md">🇨🇳 中文</a>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/PHP-8.0%2B-777bb4?logo=php&logoColor=white" alt="PHP 8.0+">
-  <img src="https://img.shields.io/badge/Base_de_donn%C3%A9es-SQLite3-003B57?logo=sqlite&logoColor=white" alt="SQLite3">
-  <img src="https://img.shields.io/badge/Licence-MIT-blue.svg" alt="Licence MIT">
-  <img src="https://img.shields.io/badge/D%C3%A9pendances-Z%C3%A9ro-success" alt="Zéro Dépendance">
-  <img src="https://img.shields.io/badge/Auto--H%C3%A9berg%C3%A9-Oui-orange" alt="Auto-Hébergé">
+  <img src="https://img.shields.io/badge/Database-SQLite3-003B57?logo=sqlite&logoColor=white" alt="SQLite3">
+  <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License MIT">
+  <img src="https://img.shields.io/badge/Dependencies-Zero-success" alt="Zero Dependencies">
+  <img src="https://img.shields.io/badge/Self--Hosted-Ready-orange" alt="Self-Hosted">
 </p>
 
 ---
@@ -126,6 +127,32 @@ Marklet **n'utilise aucune bibliothèque externe** pour récupérer les favicons
   - `curl` (recommandé pour les requêtes réseau).
 
 ---
+
+---
+
+## Comprendre le fichier `config.php`
+
+Le fichier [`config.php`](config.php) assure le démarrage et la validation de l'environnement :
+- **Initialisation automatique des répertoires** : Crée les dossiers `data/` et `favicons/` avec les permissions `0775` s'ils n'existent pas.
+- **Validation des extensions** : Vérifie la présence des extensions requises (`pdo_sqlite` et `gd`) à chaque chargement.
+- **Sécurité des sessions** : Configure des cookies de session protégés (`HttpOnly`, `SameSite=Lax`).
+- **Aucune modification manuelle nécessaire** : Vous **n'avez pas besoin d'éditer `config.php`** pour une utilisation normale ou une migration, les chemins étant résolus dynamiquement avec `__DIR__`.
+
+---
+
+## Profil utilisateur et Changement de mot de passe
+
+### Peut-on modifier son mot de passe et ses informations après l'installation ?
+**Oui, à tout moment.** Marklet intègre un panneau complet de gestion du profil directement dans l'interface.
+
+### Comment modifier son mot de passe :
+1. Cliquez sur le **badge / avatar utilisateur** en haut à droite (ou dans le menu déroulant sur mobile/tablette en choisissant **"Mon profil"**).
+2. La fenêtre modale du profil s'ouvre pour vous permettre de :
+   - Modifier votre **Nom d'affichage / Nom d'utilisateur**.
+   - Modifier votre **Adresse e-mail**.
+   - Définir une **URL d'avatar personnalisée** (ou restaurer l'avatar Gravatar).
+   - Modifier votre **Mot de passe** : Dans la section *"Changer le mot de passe (optionnel)"*, renseignez votre mot de passe actuel, saisissez le nouveau mot de passe (4 caractères minimum) et confirmez-le.
+3. Cliquez sur **"Enregistrer les modifications"**. La mise à jour est immédiate et stockée de manière chiffrée dans la base SQLite locale.
 
 ## Démarrage Rapide
 

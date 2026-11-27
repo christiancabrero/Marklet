@@ -1,7 +1,8 @@
-# Marklet
-
 <p align="center">
-  <img src="favicon/favicon.svg" alt="Marklet Logo" width="80" height="80">
+  <a href="https://github.com/christiancabrero/Marklet">
+    <img src="favicon/favicon.svg" alt="Marklet Logo" width="64" height="64" style="vertical-align: middle;">
+    <span style="font-size: 32px; font-weight: 800; vertical-align: middle; margin-left: 10px; color: #6366f1;">Marklet</span>
+  </a>
 </p>
 
 <p align="center">
@@ -10,11 +11,11 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> •
-  <a href="README.es.md">Español</a> •
-  <a href="README.fr.md">Français</a> •
-  <a href="README.ja.md">日本語</a> •
-  <a href="README.zh.md">中文</a>
+  <a href="README.md">🇬🇧 English</a> •
+  <a href="README.es.md">🇪🇸 Español</a> •
+  <a href="README.fr.md">🇫🇷 Français</a> •
+  <a href="README.ja.md">🇯🇵 日本語</a> •
+  <a href="README.zh.md">🇨🇳 中文</a>
 </p>
 
 <p align="center">
@@ -22,7 +23,7 @@
   <img src="https://img.shields.io/badge/Base_de_datos-SQLite3-003B57?logo=sqlite&logoColor=white" alt="SQLite3">
   <img src="https://img.shields.io/badge/Licencia-MIT-blue.svg" alt="Licencia MIT">
   <img src="https://img.shields.io/badge/Dependencias-Cero-success" alt="Cero dependencias">
-  <img src="https://img.shields.io/badge/Self--Hosted-Sí-orange" alt="Self-Hosted">
+  <img src="https://img.shields.io/badge/Self--Hosted-Listo-orange" alt="Self-Hosted">
 </p>
 
 ---
@@ -31,14 +32,14 @@
 
 Marklet es un panel visual de código abierto y auto-hospedable (self-hosted) para organizar tus enlaces y sitios web favoritos en tarjetas interactivas. Funciona tanto como gestor de marcadores como página de inicio (*startpage* / nueva pestaña) para tu navegador web, diseñado como alternativa libre y privada a servicios comerciales en la nube como **Papaly**, **Raindrop.io**, **Startpage / StartHQ**, **Toby** o las barras de marcadores convencionales.
 
-Con Marklet, todos tus enlaces, carpetas, personalizaciones, avatares e iconos cacheados residen al 100% en tu propio servidor, NAS o Raspberry Pi en un único archivo SQLite independiente y carpetas locales.
+Con Marklet, todos tus enlaces, carpetas, personalizaciones, avatares e iconos cacheados residen al 100% en tu propio servidor, VPS, NAS o Raspberry Pi en un único archivo SQLite independiente y carpetas locales.
 
 ---
 
 ## Características Principales
 
 - **Auto-hospedable (Self-Hosted) y Portabilidad Total**: Despliegue inmediato mediante copia de archivos. No requiere Docker obligatorio, ni compiladores npm, ni servidores de bases de datos pesados.
-- **Página de inicio personalizada para el navegador**: Diseñado específicamente para ser fijado como página de nueva pestaña o inicio en el navegador (`http://localhost:PORT` o en tu dominio privado).
+- **Página de inicio personalizada para el navegador**: Diseñado específicamente para ser fijado como página de nueva pestaña o inicio en el navegador (`http://localhost:PORT`, `http://YOUR_SERVER_IP:PORT`, o con tu propio dominio `https://marcadores.tudominio.com`).
 - **Breakpoints Responsivos Dinámicos**: Reorganización automática de columnas en tiempo real adaptada a 6 perfiles de dispositivo:
   - Móvil (< 420px)
   - Foldable / Plegable (< 640px)
@@ -127,26 +128,56 @@ Marklet **no utiliza librerías de terceros** para obtener los iconos. El script
 
 ---
 
+## Explicación del archivo `config.php`
+
+El archivo [`config.php`](config.php) es el núcleo de arranque y validación del entorno del servidor:
+- **Inicialización automática de carpetas**: Comprueba y crea los directorios `data/` y `favicons/` con permisos `0775` si no existen.
+- **Validación de dependencias**: Chequea en cada arranque la presencia de las extensiones obligatorias (`pdo_sqlite` y `gd`) y avisa de forma amigable si falta alguna.
+- **Seguridad de sesión**: Configura cookies de sesión seguras (`HttpOnly`, `SameSite=Lax`).
+- **Sin necesidad de edición manual**: Generalmente **no tienes que tocar `config.php`** para usar Marklet ni para migrarlo de servidor o dominio, ya que resuelve todas sus rutas de forma dinámica con `__DIR__`.
+
+---
+
+## Perfil de usuario y Cambio de contraseña
+
+### ¿Se puede cambiar la contraseña o los datos después de la instalación?
+**Sí, en cualquier momento.** Marklet dispone de un gestor de perfil completo integrado en la interfaz.
+
+### Cómo cambiar la contraseña y datos:
+1. Haz clic en el **icono / chip de tu usuario** situado en la esquina superior derecha de la cabecera (o en el menú desplegable en móvil/tablet seleccionando **"Mi perfil"**).
+2. Se abrirá la ventana modal de perfil, donde podrás:
+   - Modificar tu **Nombre / Usuario visible**.
+   - Cambiar tu **Email**.
+   - Asignar una **URL de avatar personalizada** (o pulsar el botón para volver a usar Gravatar).
+   - Cambiar tu **Contraseña**: En la sección *"Cambiar contraseña (opcional)"*, introduce tu contraseña actual, escribe la nueva contraseña (mínimo 4 caracteres) y confírmala repitiéndola.
+3. Haz clic en **"Guardar cambios"**. El cambio se aplica al instante y se almacena encriptado de forma segura en tu base de datos SQLite.
+
+---
+
 ## Instalación Rápida
 
 No requiere crear bases de datos previas ni asistentes complejos:
 
 1. **Descarga la última release en .ZIP** o clona este repositorio:
-   - **Descarga directa en .ZIP:** Descarga [`marklet-v1.0.0.zip`](https://github.com/christiancabrero/Marklet/releases/latest) desde la [página de Releases](https://github.com/christiancabrero/Marklet/releases) y descomprímelo en la carpeta de tu servidor web (Apache, Nginx, Caddy o hosting).
+   - **Descarga directa en .ZIP:** Descarga la última release desde la [página de Releases](https://github.com/christiancabrero/Marklet/releases/latest) y descomprímelo en la carpeta de tu servidor web (Apache, Nginx, Caddy o hosting).
    - **O clona con Git:**
      ```bash
      git clone https://github.com/christiancabrero/Marklet.git
      cd Marklet
      ```
 
-2. Inicia el servidor integrado de desarrollo de PHP:
+2. Inicia tu servidor web o el servidor integrado de desarrollo de PHP:
    ```bash
-   php -S 0.0.0.0:8000  # or your preferred port: 80, 8080, 443...
+   php -S 0.0.0.0:8000  # o en el puerto que prefieras: 80, 8080, 443...
    ```
 
 3. Abre tu navegador y accede a:
    ```text
+   http://localhost:PORT
+   # o
    http://YOUR_SERVER_IP:PORT
+   # o
+   https://marcadores.tudominio.com
    ```
 
 4. Crea tu usuario:
@@ -159,7 +190,7 @@ No requiere crear bases de datos previas ni asistentes complejos:
 ## Configurar como Página de Inicio del Navegador
 
 Para disfrutar de Marklet cada vez que abras tu navegador:
-- En Chrome, Brave o Edge: Ve a Configuración > Al iniciar > "Abrir una página específica" > Añade la URL de tu Marklet (`http://localhost:PORT`).
+- En Chrome, Brave o Edge: Ve a Configuración > Al iniciar > "Abrir una página específica" > Añade la URL de tu Marklet (`http://localhost:PORT`, `http://YOUR_SERVER_IP:PORT`, o `https://marcadores.tudominio.com`).
 - Para nueva pestaña: Puedes utilizar extensiones ligeras como "New Tab Redirect" dirigidas a tu URL local o remota.
 - En Firefox: Ajustes > Inicio > Página de inicio y ventanas nuevas > URL personalizadas.
 

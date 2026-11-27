@@ -1,28 +1,29 @@
-# Marklet
-
 <p align="center">
-  <img src="favicon/favicon.svg" alt="Marklet Logo" width="80" height="80">
+  <a href="https://github.com/christiancabrero/Marklet">
+    <img src="favicon/favicon.svg" alt="Marklet Logo" width="64" height="64" style="vertical-align: middle;">
+    <span style="font-size: 32px; font-weight: 800; vertical-align: middle; margin-left: 10px; color: #6366f1;">Marklet</span>
+  </a>
 </p>
 
 <p align="center">
   <strong>高速・セルフホスト可能・プライバシー重視のビジュアルブックマークマネージャー兼ブラウザスタートページ。</strong><br>
-  ピュアPHP、SQLite、最新のバニラJavaScript & CSSで構築。Node.js環境やComposer依存関係は一切不要です。
+  Built with vanilla PHP, SQLite, and vanilla modern JavaScript & CSS. No bloat, no Node.js runtime, zero composer dependencies.
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> •
-  <a href="README.es.md">Español</a> •
-  <a href="README.fr.md">Français</a> •
-  <a href="README.ja.md">日本語</a> •
-  <a href="README.zh.md">中文</a>
+  <a href="README.md">🇬🇧 English</a> •
+  <a href="README.es.md">🇪🇸 Español</a> •
+  <a href="README.fr.md">🇫🇷 Français</a> •
+  <a href="README.ja.md">🇯🇵 日本語</a> •
+  <a href="README.zh.md">🇨🇳 中文</a>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/PHP-8.0%2B-777bb4?logo=php&logoColor=white" alt="PHP 8.0+">
-  <img src="https://img.shields.io/badge/データベース-SQLite3-003B57?logo=sqlite&logoColor=white" alt="SQLite3">
-  <img src="https://img.shields.io/badge/ライセンス-MIT-blue.svg" alt="License MIT">
-  <img src="https://img.shields.io/badge/外部依存-ゼロ-success" alt="Zero Dependencies">
-  <img src="https://img.shields.io/badge/セルフホスト-対応-orange" alt="Self-Hosted">
+  <img src="https://img.shields.io/badge/Database-SQLite3-003B57?logo=sqlite&logoColor=white" alt="SQLite3">
+  <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License MIT">
+  <img src="https://img.shields.io/badge/Dependencies-Zero-success" alt="Zero Dependencies">
+  <img src="https://img.shields.io/badge/Self--Hosted-Ready-orange" alt="Self-Hosted">
 </p>
 
 ---
@@ -127,12 +128,38 @@ Markletは**外部パッケージやライブラリを一切使わず**にファ
 
 ---
 
+---
+
+## `config.php` ファイルについて
+
+[`config.php`](config.php) はシステムのブートストラップと環境確認を行います：
+- **ディレクトリの自動初期化**: `data/` および `favicons/` フォルダが存在しない場合、`0775` 権限で自動生成します。
+- **PHP拡張機能の検証**: 必須拡張機能（`pdo_sqlite`、`gd`）の読み込み状況を自動チェックします。
+- **セッションセキュリティ**: クッキー属性（`HttpOnly`、`SameSite=Lax`）を安全に設定します。
+- **手動編集は不要**: すべてのパスが `__DIR__` から動的に解決されるため、通常の利用やサーバー移行時に **`config.php` を手動編集する必要はありません**。
+
+---
+
+## ユーザープロフィールとパスワード変更
+
+### インストール後にパスワードやアカウント情報を変更できますか？
+**はい、いつでも変更可能です。** Marklet はインターフェース内にプロフィール管理機能を標準搭載しています。
+
+### パスワードの変更手順：
+1. ナビゲーションバー右上の **ユーザーアバター / 名前バッジ** をクリック（モバイル・タブレットではメニュー内の **「プロフィール設定」** を選択）。
+2. プロフィールモーダルが開き、以下の項目を設定できます：
+   - **表示名 / ユーザー名** の変更。
+   - **メールアドレス** の変更。
+   - **カスタムアバターURL** の設定（Gravatar復元ボタン付き）。
+   - **パスワード変更**：「パスワード変更 (任意)」項目に現在のパスワードを入力し、新しいパスワード（4文字以上）を入力して確認。
+3. **「変更を保存」** をクリックすると即座に反映され、ローカルのSQLiteに安全にハッシュ化して保存されます。
+
 ## クイックスタート & インストール
 
 データベースの事前作成や複雑な初期設定は不要です：
 
 1. **最新リリースのZIPファイルをダウンロード** またはリポジトリをクローン：
-   - **ZIPでダウンロード：** [リリースページ](https://github.com/christiancabrero/Marklet/releases) から最新の [`marklet-v1.0.0.zip`](https://github.com/christiancabrero/Marklet/releases/latest) をダウンロードし、Webサーバー（Apache、Nginx、Caddyなど）の公開ディレクトリに解凍します。
+   - **ZIPでダウンロード：** [リリースページ](https://github.com/christiancabrero/Marklet/releases/latest) から最新リリースをダウンロード し、Webサーバーの公開ディレクトリに解凍します。
    - **Gitでクローン：**
      ```bash
      git clone https://github.com/christiancabrero/Marklet.git
