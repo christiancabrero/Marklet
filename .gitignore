@@ -1,0 +1,5 @@
+.DS_Store
+data/*.sqlite
+data/*.log
+*.log
+.php_server.pid

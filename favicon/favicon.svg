@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Description><dc:creator>RealFaviconGenerator</dc:creator><dc:source>https://realfavicongenerator.net</dc:source></rdf:Description></rdf:RDF></metadata><path d="M 20 10 
+       H 80 
+       C 86 10, 90 14, 90 20 
+       V 90 
+       L 50 70 
+       L 10 90 
+       V 20 
+       C 10 14, 14 10, 20 10 Z 
+       
+       M 50 32 
+       C 45 25, 32 25, 29 35 
+       C 26 47, 43 57, 50 63 
+       C 57 57, 74 47, 71 35 
+       C 68 25, 55 25, 50 32 Z" fill="#87CEEB" fill-rule="evenodd"></path></svg>

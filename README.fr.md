@@ -1,0 +1,190 @@
+# Marklet
+
+<p align="center">
+  <img src="favicon/favicon.svg" alt="Marklet Logo" width="80" height="80">
+</p>
+
+<p align="center">
+  <strong>Gestionnaire de favoris visuel et page d'accueil de navigateur rapide, auto-hébergé et respectueux de la vie privée.</strong><br>
+  Développé en PHP natif, SQLite et JavaScript / CSS moderne vanilla. Sans surcharge, sans environnement Node.js et sans dépendances Composer.
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> •
+  <a href="README.es.md">Español</a> •
+  <a href="README.fr.md">Français</a> •
+  <a href="README.ja.md">日本語</a> •
+  <a href="README.zh.md">中文</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/PHP-8.0%2B-777bb4?logo=php&logoColor=white" alt="PHP 8.0+">
+  <img src="https://img.shields.io/badge/Base_de_donn%C3%A9es-SQLite3-003B57?logo=sqlite&logoColor=white" alt="SQLite3">
+  <img src="https://img.shields.io/badge/Licence-MIT-blue.svg" alt="Licence MIT">
+  <img src="https://img.shields.io/badge/D%C3%A9pendances-Z%C3%A9ro-success" alt="Zéro Dépendance">
+  <img src="https://img.shields.io/badge/Auto--H%C3%A9berg%C3%A9-Oui-orange" alt="Auto-Hébergé">
+</p>
+
+---
+
+## Qu'est-ce que Marklet ?
+
+Marklet est un tableau de bord visuel open source et auto-hébergé pour organiser vos liens et sites favoris sous forme de cartes élégantes. Il sert à la fois de gestionnaire de signets et de page d'accueil (*startpage* / nouvel onglet) pour navigateur, conçu pour remplacer les solutions cloud propriétaires telles que **Papaly**, **Raindrop.io**, **Startpage / StartHQ**, **Toby** ou les barres de favoris traditionnelles.
+
+Avec Marklet, l'ensemble de vos données, dossiers, mises en page, avatars et favicons mis en cache résident à 100 % sur votre propre serveur ou Raspberry Pi au sein d'un fichier SQLite unique et de répertoires locaux.
+
+---
+
+## Caractéristiques Principales
+
+- **Auto-hébergé et Portabilité Totale** : Déploiement instantané par simple copie de fichiers. Aucun conteneur Docker obligatoire, aucune étape de compilation npm, aucun serveur de base de données lourd.
+- **Page d'accueil personnalisée pour navigateur** : Conçu pour être défini comme page d'accueil ou page de nouvel onglet (`http://localhost:8000` ou votre domaine privé).
+- **Points de rupture (Breakpoints) Adaptatifs** : Calcul en temps réel de la disposition sur 6 profils d'appareils :
+  - Mobile (< 420px)
+  - Pliable / Foldable (< 640px)
+  - Tablette (< 780px)
+  - Ordinateur portable (< 1024px / 1366px)
+  - Bureau / Desktop (< 1920px)
+  - TV et Écrans Ultra-larges (>= 1920px)
+- **Organisation fluide par Glisser-Déposer (Drag & Drop)** : Positionnement manuel déterministe par colonne.
+- **Moteur natif de Favicons en 3 étapes** : Télécharge, normalise en PNG via GD et met en cache les icônes sans aucune dépendance externe.
+- **Importation de favoris depuis le navigateur** : Importation directe du fichier standard `bookmarks.html` de Chrome, Brave, Firefox, Edge ou Safari.
+- **Personnalisation Visuelle Complète** :
+  - Modes sombre et clair.
+  - Arrondi des angles configurable pour les cartes, fenêtres modales et champs de saisie.
+  - Fonds d'écran personnalisés, dégradés CSS ou couleurs unies.
+  - Couleurs d'en-tête de carte individuelles avec contraste automatique du texte.
+  - Éditeur CSS personnalisé intégré.
+- **Support Multilingue Natif (10 langues)** : Français, Anglais, Espagnol, Japonais, Chinois, Allemand, Portugais, Russe, Arabe (support complet RTL) et Hindi.
+- **Sécurité et Confidentialité** :
+  - Protection contre les attaques CSRF et captcha de vérification.
+  - Assainissement strict des entrées contre les failles XSS et les protocoles dangereux (`javascript:`, `data:`).
+  - Requêtes préparées avec PDO contre les injections SQL.
+  - Mots de passe sécurisés par hachage moderne.
+
+---
+
+## Galerie Visuelle
+
+### 1. Tableau de bord en Mode Sombre
+Vue en grille épurée avec cartes déplaçables et gestion aisée des dossiers.
+
+![Mode Sombre](docs/screenshots/01-dashboard-dark.png)
+
+### 2. Tableau de bord en Mode Clair
+Ombres douces et contraste typographique adapté aux environnements lumineux.
+
+![Mode Clair](docs/screenshots/02-dashboard-light.png)
+
+### 3. Paramètres de Grille et Breakpoints Multi-appareils
+Curseurs synchronisés et champs numériques pour régler les largeurs minimales des colonnes sur tous les types d'écrans.
+
+![Paramètres de Grille](docs/screenshots/03-grid-breakpoints-settings.png)
+
+### 4. Personnalisation Globale, Couleurs et Arrondis
+Palette de couleurs pour les cartes, opacité des dossiers et fonds d'écran personnalisés.
+
+![Apparence et Couleurs](docs/screenshots/04-appearance-colors.png)
+
+### 5. Sélection de Langue
+Changement instantané de langue et prise en charge native de la lecture de droite à gauche (RTL).
+
+![Langues](docs/screenshots/05-languages-modal.png)
+
+### 6. Vue Adaptative Mobile et Écrans Pliables
+Outils d'en-tête rétractables et affichage optimisé en colonne pour petits écrans.
+
+![Vue Mobile](docs/screenshots/06-mobile-responsive.png)
+
+---
+
+## Fonctionnement du Moteur de Favicons
+
+Marklet **n'utilise aucune bibliothèque externe** pour récupérer les favicons. Le script autonome `favicon.php` procède ainsi :
+
+1. **Recherche séquentielle :**
+   - 1er choix : Google S2 Favicon API (`https://www.google.com/s2/favicons?domain={domain}&sz=64`)
+   - 2e choix : DuckDuckGo Icons API (`https://icons.duckduckgo.com/ip3/{domain}.ico`)
+   - 3e choix : Téléchargement direct (`https://{domain}/favicon.ico`)
+2. **Transport réseau à plusieurs niveaux :**
+   - Niveau 1 : cURL natif en PHP (`try_curl`) avec support SSL.
+   - Niveau 2 : Contexte fopen (`try_fopen`) si autorisé par la configuration PHP.
+   - Niveau 3 : Connexion socket directe TCP/SSL avec `stream_socket_client` (`try_socket`).
+3. **Traitement et mise en cache :**
+   - Les icônes téléchargées sont converties en PNG standard via l'extension GD et stockées dans le dossier `/favicons/`.
+   - Elles sont indexées dans SQLite et servies lors des requêtes suivantes avec des en-têtes de cache HTTP longue durée.
+   - Si aucun favicon n'est trouvé, un avatar dynamique avec l'initiale du domaine est généré.
+
+---
+
+## Prérequis
+
+- PHP 8.0 ou version ultérieure.
+- Extensions PHP requises :
+  - `pdo_sqlite` (base de données SQLite).
+  - `gd` (traitement des images et favicons).
+  - `curl` (recommandé pour les requêtes réseau).
+
+---
+
+## Démarrage Rapide
+
+1. Clonez ou téléchargez le dépôt :
+   ```bash
+   git clone https://github.com/christiancabrero/Marklet.git
+   cd Marklet
+   ```
+
+2. Lancez le serveur de développement PHP intégré :
+   ```bash
+   php -S 127.0.0.1:8000
+   ```
+
+3. Ouvrez votre navigateur et accédez à :
+   ```text
+   http://127.0.0.1:8000
+   ```
+
+4. Créez votre compte utilisateur sur l'écran d'accueil. La base de données SQLite (`data/marklet.sqlite`) s'initialise automatiquement.
+
+---
+
+## Configuration en Page d'Accueil de Navigateur
+
+- Sur Chrome, Brave ou Edge : Paramètres > Au démarrage > "Ouvrir une page ou un ensemble de pages spécifiques" > Renseignez l'URL de Marklet (`http://localhost:8000`).
+- Pour les nouveaux onglets : Vous pouvez installer une extension légère comme "New Tab Redirect".
+- Sur Firefox : Paramètres > Accueil > Page d'accueil et nouvelles fenêtres > Adresses personnalisées.
+
+---
+
+## Importation de Signets
+
+1. Dans votre navigateur habituel, ouvrez le gestionnaire de favoris et sélectionnez **Exporter les favoris au format HTML**.
+2. Dans Marklet, cliquez sur l'icône **Importer Chrome** (`fa-file-import`) dans la barre supérieure.
+3. Choisissez le fichier `.html` exporté et validez l'importation.
+
+---
+
+## Migration et Changement de Serveur
+
+Grâce à l'utilisation de chemins relatifs et de SQLite :
+
+1. Copiez l'ensemble du dossier Marklet vers votre nouvel hébergement :
+   ```bash
+   rsync -avz /var/www/marklet/ utilisateur@nouveau-serveur:/var/www/marklet/
+   ```
+
+2. Assurez les permissions d'écriture pour l'utilisateur du serveur web :
+   ```bash
+   chmod 775 data favicons
+   chmod 664 data/marklet.sqlite
+   chown -R www-data:www-data data favicons
+   ```
+
+3. Accédez à votre nouvelle URL : vos utilisateurs, cartes, paramètres et favicons sont directement fonctionnels.
+
+---
+
+## Licence
+
+Distribué sous [Licence MIT](LICENSE).
