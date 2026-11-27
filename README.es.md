@@ -1,7 +1,8 @@
-<h1 align="center" style="display: flex; align-items: center; justify-content: center; gap: 12px;">
-  <img src="favicon/favicon.svg" alt="Marklet Logo" width="48" height="48" style="vertical-align: middle;">
-  <span style="color: #ffffff;">Marklet</span>
-</h1>
+<p align="center">
+  <img src="favicon/favicon.svg" alt="Marklet Logo" width="72" height="72">
+</p>
+
+<h1 align="center" style="color: #ffffff; margin-top: 0;">Marklet</h1>
 
 <p align="center">
   <strong>Gestor visual de marcadores y página de inicio de navegador rápida, auto-alojable y centrada en la privacidad.</strong><br>
