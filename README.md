@@ -38,7 +38,7 @@ With Marklet, all your links, folders, layouts, avatars, and cached favicons res
 ## Key Features
 
 - **Self-Hosted & Single-Copy Portability**: Copy-paste deployment. No Docker required, no npm build steps, no external database servers.
-- **Custom Browser Homepage**: Designed specifically to be set as your browser's new tab page or startpage (`http://localhost:8000` or your private home server domain).
+- **Custom Browser Homepage**: Designed specifically to be set as your browser's new tab page or startpage (`http://localhost:PORT` or your private home server domain).
 - **Responsive Adaptive Breakpoints**: Real-time layout calculation supporting 6 device profiles:
   - Mobile (< 420px)
   - Foldable (< 640px)
@@ -131,20 +131,22 @@ Marklet does **not** rely on third-party libraries or Composer packages to fetch
 
 No database creation or complex wizard needed:
 
-1. Download or clone this repository:
-   ```bash
-   git clone https://github.com/christiancabrero/Marklet.git
-   cd Marklet
-   ```
+1. **Download the latest release ZIP** or clone this repository:
+   - **Download ZIP:** Download [`marklet-v1.0.0.zip`](https://github.com/christiancabrero/Marklet/releases/latest) from the [Releases page](https://github.com/christiancabrero/Marklet/releases) and extract it into your web server directory (e.g. Apache, Nginx, or Caddy web root).
+   - **Or clone via Git:**
+     ```bash
+     git clone https://github.com/christiancabrero/Marklet.git
+     cd Marklet
+     ```
 
 2. Start the built-in PHP development server:
    ```bash
-   php -S 127.0.0.1:8000
+   php -S 0.0.0.0:8000  # or your preferred port: 80, 8080, 443...
    ```
 
 3. Open your browser and navigate to:
    ```text
-   http://127.0.0.1:8000
+   http://YOUR_SERVER_IP:PORT
    ```
 
 4. Create your account:
@@ -157,7 +159,7 @@ No database creation or complex wizard needed:
 ## Browser Startpage Setup
 
 To use Marklet as your default browser startpage or new tab page:
-- In Chrome / Brave / Edge: Open Settings > On startup > Select "Open a specific page or set of pages" > Enter your Marklet URL (e.g. `http://localhost:8000`).
+- In Chrome / Brave / Edge: Open Settings > On startup > Select "Open a specific page or set of pages" > Enter your Marklet URL (e.g. `http://localhost:PORT`).
 - For New Tab overriding: You can use lightweight extensions such as "New Tab Redirect" or "Custom New Tab URL" pointing to your Marklet instance.
 - In Firefox: Settings > Home > Homepage and new windows > Custom URLs.
 

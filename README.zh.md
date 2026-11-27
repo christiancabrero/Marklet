@@ -38,7 +38,7 @@ Marklet 是一款开源、支持独立自托管（Self-Hosted）的可视化网�
 ## 核心特性
 
 - **自托管与极简便携**：直接复制文件即可部署，无需强制运行 Docker，无需 npm 构建，无需搭建庞大的 MySQL 或外部数据库。
-- **专为浏览器起始页打造**：适合设置为浏览器的打开主页或新建标签页（如 `http://localhost:8000` 或内网自建域名）。
+- **专为浏览器起始页打造**：适合设置为浏览器的打开主页或新建标签页（如 `http://localhost:PORT` 或内网自建域名）。
 - **6 档自适应响应式断点**：根据屏幕分辨率实时重排网格列数：
   - 手机端 (< 420px)
   - 折叠屏设备 (< 640px)
@@ -131,20 +131,22 @@ Marklet 的图标获取机制内置在 `favicon.php` 中，**不依赖任何外�
 
 无需复杂的数据库导入配置：
 
-1. 克隆或下载本代码仓库：
-   ```bash
-   git clone https://github.com/christiancabrero/Marklet.git
-   cd Marklet
-   ```
+1. **下载最新 Release 的 .ZIP 压缩包** 或克隆本仓库：
+   - **直接下载 .ZIP：** 从 [Releases 页面](https://github.com/christiancabrero/Marklet/releases) 下载最新发布的 [`marklet-v1.0.0.zip`](https://github.com/christiancabrero/Marklet/releases/latest)，解压至您的 Web 服务器目录（如 Apache、Nginx、Caddy 或虚拟主机根目录）。
+   - **或通过 Git 克隆：**
+     ```bash
+     git clone https://github.com/christiancabrero/Marklet.git
+     cd Marklet
+     ```
 
 2. 启动 PHP 内置开发服务器：
    ```bash
-   php -S 127.0.0.1:8000
+   php -S 0.0.0.0:8000  # or your preferred port: 80, 8080, 443...
    ```
 
 3. 在浏览器中打开：
    ```text
-   http://127.0.0.1:8000
+   http://YOUR_SERVER_IP:PORT
    ```
 
 4. 注册并初始化账号：
@@ -156,7 +158,7 @@ Marklet 的图标获取机制内置在 `favicon.php` 中，**不依赖任何外�
 
 ## 浏览器起始页设置指引
 
-- Chrome / Brave / Edge：进入设置 > 启动时 > 选择“打开特定网页或一组网页” > 添加 Marklet 地址（如 `http://localhost:8000`）。
+- Chrome / Brave / Edge：进入设置 > 启动时 > 选择“打开特定网页或一组网页” > 添加 Marklet 地址（如 `http://localhost:PORT`）。
 - 新建标签页替代：可搭配如“New Tab Redirect”等轻量浏览器扩展直接指向自建实例。
 - Firefox：设置 > 主页 > 主页和新窗口 > 自定义网址。
 

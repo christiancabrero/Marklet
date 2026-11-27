@@ -38,7 +38,7 @@ Con Marklet, todos tus enlaces, carpetas, personalizaciones, avatares e iconos c
 ## Características Principales
 
 - **Auto-hospedable (Self-Hosted) y Portabilidad Total**: Despliegue inmediato mediante copia de archivos. No requiere Docker obligatorio, ni compiladores npm, ni servidores de bases de datos pesados.
-- **Página de inicio personalizada para el navegador**: Diseñado específicamente para ser fijado como página de nueva pestaña o inicio en el navegador (`http://localhost:8000` o en tu dominio privado).
+- **Página de inicio personalizada para el navegador**: Diseñado específicamente para ser fijado como página de nueva pestaña o inicio en el navegador (`http://localhost:PORT` o en tu dominio privado).
 - **Breakpoints Responsivos Dinámicos**: Reorganización automática de columnas en tiempo real adaptada a 6 perfiles de dispositivo:
   - Móvil (< 420px)
   - Foldable / Plegable (< 640px)
@@ -131,20 +131,22 @@ Marklet **no utiliza librerías de terceros** para obtener los iconos. El script
 
 No requiere crear bases de datos previas ni asistentes complejos:
 
-1. Clona o descarga el repositorio:
-   ```bash
-   git clone https://github.com/christiancabrero/Marklet.git
-   cd Marklet
-   ```
+1. **Descarga la última release en .ZIP** o clona este repositorio:
+   - **Descarga directa en .ZIP:** Descarga [`marklet-v1.0.0.zip`](https://github.com/christiancabrero/Marklet/releases/latest) desde la [página de Releases](https://github.com/christiancabrero/Marklet/releases) y descomprímelo en la carpeta de tu servidor web (Apache, Nginx, Caddy o hosting).
+   - **O clona con Git:**
+     ```bash
+     git clone https://github.com/christiancabrero/Marklet.git
+     cd Marklet
+     ```
 
 2. Inicia el servidor integrado de desarrollo de PHP:
    ```bash
-   php -S 127.0.0.1:8000
+   php -S 0.0.0.0:8000  # or your preferred port: 80, 8080, 443...
    ```
 
 3. Abre tu navegador y accede a:
    ```text
-   http://127.0.0.1:8000
+   http://YOUR_SERVER_IP:PORT
    ```
 
 4. Crea tu usuario:
@@ -157,7 +159,7 @@ No requiere crear bases de datos previas ni asistentes complejos:
 ## Configurar como Página de Inicio del Navegador
 
 Para disfrutar de Marklet cada vez que abras tu navegador:
-- En Chrome, Brave o Edge: Ve a Configuración > Al iniciar > "Abrir una página específica" > Añade la URL de tu Marklet (`http://localhost:8000`).
+- En Chrome, Brave o Edge: Ve a Configuración > Al iniciar > "Abrir una página específica" > Añade la URL de tu Marklet (`http://localhost:PORT`).
 - Para nueva pestaña: Puedes utilizar extensiones ligeras como "New Tab Redirect" dirigidas a tu URL local o remota.
 - En Firefox: Ajustes > Inicio > Página de inicio y ventanas nuevas > URL personalizadas.
 

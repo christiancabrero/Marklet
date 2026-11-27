@@ -38,7 +38,7 @@ Markletは、お気に入りのリンクやWebサイトをカード形式で美�
 ## 主な特徴
 
 - **セルフホスト & 高いポータビリティ**: ファイルをコピーするだけでデプロイ完了。Dockerの強制やnpmビルド作業、重厚な外部データベースサーバーは不要です。
-- **ブラウザのカスタムスタートページに最適**: ブラウザの起動時ページや新規タブページとして快適に動作します（`http://localhost:8000` やプライベートサーバーのアドレス）。
+- **ブラウザのカスタムスタートページに最適**: ブラウザの起動時ページや新規タブページとして快適に動作します（`http://localhost:PORT` やプライベートサーバーのアドレス）。
 - **6段階のアダプティブ・レスポンシブブレークポイント**: 画面幅に応じた動的な列数再計算：
   - モバイル (< 420px)
   - 折りたたみ端末 (< 640px)
@@ -131,20 +131,22 @@ Markletは**外部パッケージやライブラリを一切使わず**にファ
 
 データベースの事前作成や複雑な初期設定は不要です：
 
-1. リポジトリをクローンまたはダウンロード：
-   ```bash
-   git clone https://github.com/christiancabrero/Marklet.git
-   cd Marklet
-   ```
+1. **最新リリースのZIPファイルをダウンロード** またはリポジトリをクローン：
+   - **ZIPでダウンロード：** [リリースページ](https://github.com/christiancabrero/Marklet/releases) から最新の [`marklet-v1.0.0.zip`](https://github.com/christiancabrero/Marklet/releases/latest) をダウンロードし、Webサーバー（Apache、Nginx、Caddyなど）の公開ディレクトリに解凍します。
+   - **Gitでクローン：**
+     ```bash
+     git clone https://github.com/christiancabrero/Marklet.git
+     cd Marklet
+     ```
 
 2. PHP組み込み開発サーバーを起動：
    ```bash
-   php -S 127.0.0.1:8000
+   php -S 0.0.0.0:8000  # or your preferred port: 80, 8080, 443...
    ```
 
 3. ブラウザでアクセス：
    ```text
-   http://127.0.0.1:8000
+   http://YOUR_SERVER_IP:PORT
    ```
 
 4. アカウントを作成：
@@ -156,7 +158,7 @@ Markletは**外部パッケージやライブラリを一切使わず**にファ
 
 ## ブラウザのスタートページ設定方法
 
-- Chrome / Brave / Edgeの場合: 設定 > 起動時 > 「特定のページまたはページセットを開く」 > MarkletのURL（例: `http://localhost:8000`）を追加。
+- Chrome / Brave / Edgeの場合: 設定 > 起動時 > 「特定のページまたはページセットを開く」 > MarkletのURL（例: `http://localhost:PORT`）を追加。
 - 新規タブページにする場合: 「New Tab Redirect」などの拡張機能を利用してMarkletのURLを指定できます。
 - Firefoxの場合: 設定 > ホーム > ホームページと新ウィンドウ > カスタムURL。
 

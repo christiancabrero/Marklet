@@ -38,7 +38,7 @@ Avec Marklet, l'ensemble de vos données, dossiers, mises en page, avatars et fa
 ## Caractéristiques Principales
 
 - **Auto-hébergé et Portabilité Totale** : Déploiement instantané par simple copie de fichiers. Aucun conteneur Docker obligatoire, aucune étape de compilation npm, aucun serveur de base de données lourd.
-- **Page d'accueil personnalisée pour navigateur** : Conçu pour être défini comme page d'accueil ou page de nouvel onglet (`http://localhost:8000` ou votre domaine privé).
+- **Page d'accueil personnalisée pour navigateur** : Conçu pour être défini comme page d'accueil ou page de nouvel onglet (`http://localhost:PORT` ou votre domaine privé).
 - **Points de rupture (Breakpoints) Adaptatifs** : Calcul en temps réel de la disposition sur 6 profils d'appareils :
   - Mobile (< 420px)
   - Pliable / Foldable (< 640px)
@@ -129,20 +129,22 @@ Marklet **n'utilise aucune bibliothèque externe** pour récupérer les favicons
 
 ## Démarrage Rapide
 
-1. Clonez ou téléchargez le dépôt :
-   ```bash
-   git clone https://github.com/christiancabrero/Marklet.git
-   cd Marklet
-   ```
+1. **Téléchargez la dernière version en .ZIP** ou clonez ce dépôt :
+   - **Téléchargement direct .ZIP :** Téléchargez [`marklet-v1.0.0.zip`](https://github.com/christiancabrero/Marklet/releases/latest) depuis la [page des Releases](https://github.com/christiancabrero/Marklet/releases) et décompressez-le dans le répertoire de votre serveur web (Apache, Nginx, Caddy ou hébergement).
+   - **Ou clonez avec Git :**
+     ```bash
+     git clone https://github.com/christiancabrero/Marklet.git
+     cd Marklet
+     ```
 
 2. Lancez le serveur de développement PHP intégré :
    ```bash
-   php -S 127.0.0.1:8000
+   php -S 0.0.0.0:8000  # or your preferred port: 80, 8080, 443...
    ```
 
 3. Ouvrez votre navigateur et accédez à :
    ```text
-   http://127.0.0.1:8000
+   http://YOUR_SERVER_IP:PORT
    ```
 
 4. Créez votre compte utilisateur sur l'écran d'accueil. La base de données SQLite (`data/marklet.sqlite`) s'initialise automatiquement.
@@ -151,7 +153,7 @@ Marklet **n'utilise aucune bibliothèque externe** pour récupérer les favicons
 
 ## Configuration en Page d'Accueil de Navigateur
 
-- Sur Chrome, Brave ou Edge : Paramètres > Au démarrage > "Ouvrir une page ou un ensemble de pages spécifiques" > Renseignez l'URL de Marklet (`http://localhost:8000`).
+- Sur Chrome, Brave ou Edge : Paramètres > Au démarrage > "Ouvrir une page ou un ensemble de pages spécifiques" > Renseignez l'URL de Marklet (`http://localhost:PORT`).
 - Pour les nouveaux onglets : Vous pouvez installer une extension légère comme "New Tab Redirect".
 - Sur Firefox : Paramètres > Accueil > Page d'accueil et nouvelles fenêtres > Adresses personnalisées.
 
